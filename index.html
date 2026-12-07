@@ -7,7 +7,7 @@
   <meta name="author" content="Pratick Kafley" />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#05070b" />
+  <meta name="theme-color" content="#0a0b0d" />
   <meta property="og:title" content="Pratick Kafley · Software Engineer" />
   <meta property="og:description" content="Systems, cloud infrastructure, and open-source apps from a Carnegie Mellon University computer science student." />
   <meta property="og:type" content="website" />
@@ -20,7 +20,9 @@
   <title>Pratick Kafley · Software Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
@@ -31,7 +33,7 @@
     "affiliation": { "@type": "Organization", "name": "Carnegie Mellon University" },
     "url": "https://pratick.vercel.app",
     "sameAs": ["https://linkedin.com/in/pratick-k", "https://github.com/ppratick"],
-    "knowsAbout": ["Systems Programming", "Distributed Systems", "Cloud Infrastructure", "Backend Development", "iOS Development"]
+    "knowsAbout": ["Systems Programming", "Distributed Systems", "Consensus", "Cloud Infrastructure", "Backend Development", "iOS Development"]
   }
   </script>
 </head>
@@ -58,16 +60,21 @@
     <section class="hero" id="top" aria-label="Introduction">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="kicker"><span class="dot" aria-hidden="true"></span>Computer Science · Carnegie Mellon University · Class of 2027</p>
-          <h1>Hi, I'm <span class="accent">Pratick Kafley.</span></h1>
-          <p class="lede">I'm Pratick, a software engineer working across performance, backend systems, cloud infrastructure, and the apps people actually use.</p>
+          <p class="kicker"><span class="dot" aria-hidden="true"></span>CS at Carnegie Mellon · Class of 2027</p>
+          <h1>Hi, I'm Pratick.<span class="soft"> I build systems, and the apps on top of them.</span></h1>
+          <p class="lede">Software engineer working across performance, backend systems, cloud infrastructure, and the apps people actually use.</p>
           <div class="hero-actions">
             <a class="btn btn-solid" href="#apps">See my work</a>
-            <a class="btn btn-ghost" href="mailto:pkafley@andrew.cmu.edu">pkafley@andrew.cmu.edu</a>
+            <a class="btn btn-ghost" href="mailto:pkafley@andrew.cmu.edu">Get in touch</a>
           </div>
+          <ul class="hero-links" aria-label="Profiles">
+            <li><a href="https://github.com/ppratick" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://linkedin.com/in/pratick-k" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="mailto:pkafley@andrew.cmu.edu">pkafley@andrew.cmu.edu</a></li>
+          </ul>
         </div>
         <figure class="hero-portrait">
-          <div class="portrait-ring"><img src="images/profilePic.jpg" alt="Portrait of Pratick Kafley" width="1050" height="1028" /></div>
+          <div class="portrait-frame"><img src="images/profilePic.jpg" alt="Portrait of Pratick Kafley" width="1050" height="1028" /></div>
           <figcaption class="portrait-chip">Pittsburgh, PA · Most recently at Arm</figcaption>
         </figure>
       </div>
@@ -84,8 +91,8 @@
     <section class="section" id="apps" aria-labelledby="apps-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-label">01 — Open-source apps</p>
-          <h2 id="apps-title">Open-source apps.</h2>
+          <p class="section-label"><span>01</span> Open-source apps</p>
+          <h2 id="apps-title">Apps I've built, <span class="soft">free and open source.</span></h2>
           <p class="section-intro">Each app is free and open source, with setup docs and sample-data screenshots in its repository.</p>
         </header>
 
@@ -167,11 +174,43 @@
     <section class="section section-alt" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-label">02 — Systems projects</p>
-          <h2 id="projects-title">Systems projects.</h2>
-          <p class="section-intro">Course projects at Carnegie Mellon University. The code stays private under academic-integrity rules, but I'm glad to walk through the design.</p>
+          <p class="section-label"><span>02</span> Systems projects</p>
+          <h2 id="projects-title">From the heap <span class="soft">to consensus.</span></h2>
+          <p class="section-intro">Systems work from Carnegie Mellon. Durable Resource Allocation is open source; the rest stay private under academic-integrity rules, but I'm glad to walk through the design.</p>
         </header>
-        <div class="app-grid">
+        <div class="app-grid grid-3">
+          <article class="app glass" style="--tint: #34d399; --tint-2: #0a2a1f;">
+            <div class="app-stage stage-metric" aria-hidden="true">
+              <p class="stage-code"><b>node-2</b>  consume(3) → local, <i>logged</i>
+<b>server</b>  crash → replay log <i>ok</i>
+<b>grant</b>   #17 resent → ignored
+pool + stock + sold = 70 <i>✓</i></p>
+              <div class="stage-stats"><div><strong>0</strong><span>rights lost or doubled</span></div><div><strong>2.4 ms</strong><span>local consume</span></div></div>
+            </div>
+            <div class="app-body">
+              <p class="app-meta">Distributed systems · Go <span class="badge">Open source</span></p>
+              <h3>Durable Resource Allocation</h3>
+              <p>A server and resource nodes share a fixed pool of rights. Nodes sell locally and pull more when they run low. Every change is logged before it takes effect, so crashes, partitions, and dropped or duplicated messages never lose or double-count a right.</p>
+              <ul class="tags"><li>Go</li><li>Write-ahead log</li><li>RPC</li><li>Fault injection</li></ul>
+              <a class="repo-link" href="https://github.com/ppratick/durable-resource-allocation" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="app glass" style="--tint: #a78bfa; --tint-2: #1c1735;">
+            <div class="app-stage stage-metric" aria-hidden="true">
+              <p class="stage-code"><b>term 7</b>  timeout → candidate
+votes 3/5 → <i>leader</i>
+append(42) → majority → <i>commit</i>
+partition heals → follower catches up</p>
+              <div class="stage-stats"><div><strong>1</strong><span>leader per term</span></div><div><strong>Majority</strong><span>to commit</span></div></div>
+            </div>
+            <div class="app-body">
+              <p class="app-meta">Distributed consensus · Go</p>
+              <h3>Raft Consensus</h3>
+              <p>Leader election, log replication, and commit tracking for a replicated log, tested against network partitions, unreliable links, and peers that fall behind.</p>
+              <ul class="tags"><li>Go</li><li>Raft</li><li>RPC</li><li>Concurrency</li></ul>
+              <a class="repo-link" href="mailto:pkafley@andrew.cmu.edu?subject=Raft%20project">Code private · Ask me about it <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
           <article class="app glass" style="--tint: #2fd8a0; --tint-2: #0b2a24;">
             <div class="app-stage stage-metric" aria-hidden="true">
               <p class="stage-code"><b>send</b>(seq=41, win=[38..45])
@@ -208,7 +247,7 @@ heap check: boundary tags <i>ok</i></p>
               <p class="stage-code">GET /index.html  → <i>cache hit</i>
 GET /logo.png    → origin, stream
 threads: 8 · LRU: <b>1 MiB</b> · mutex-guarded</p>
-              <div class="stage-stats"><div><strong>1 MiB</strong><span>thread-safe LRU cache</span></div><div><strong>HTTP/1.0</strong><span>concurrent proxy</span></div></div>
+              <div class="stage-stats"><div><strong>1 MiB</strong><span>LRU cache</span></div><div><strong>HTTP/1.0</strong><span>concurrent proxy</span></div></div>
             </div>
             <div class="app-body">
               <p class="app-meta">Networking · C</p>
@@ -240,7 +279,7 @@ epoch 12 · val acc <b>0.9574</b></p>
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-label">03 — Experience</p>
+          <p class="section-label"><span>03</span> Experience</p>
           <h2 id="experience-title">Where I've <span class="soft">made an impact.</span></h2>
         </header>
         <ol class="roles">
@@ -295,7 +334,7 @@ epoch 12 · val acc <b>0.9574</b></p>
     <section class="section section-alt" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <div class="about-main glass">
-          <p class="section-label">04 — About</p>
+          <p class="section-label"><span>04</span> About</p>
           <h2 id="about-title">Curious about <span class="soft">what's underneath.</span></h2>
           <div class="about-copy">
             <p>I like problems that need understanding all the way down, from the interface someone taps to the system carrying the work underneath it.</p>
@@ -320,7 +359,7 @@ epoch 12 · val acc <b>0.9574</b></p>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner glass">
-        <p class="section-label">05 — Contact</p>
+        <p class="section-label"><span>05</span> Contact</p>
         <h2 id="contact-title">Let's talk.</h2>
         <p class="contact-copy">Hiring for a role, working on something interesting, or curious how one of these projects works? Send a note. Email reaches me fastest, and I'm always happy to talk through design decisions.</p>
         <div class="contact-links">
@@ -334,8 +373,12 @@ epoch 12 · val acc <b>0.9574</b></p>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© 2026 Pratick Kafley</p>
-      <p>Pittsburgh, PA</p>
+      <p>© 2026 Pratick Kafley · Pittsburgh, PA</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ppratick" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/pratick-k" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:pkafley@andrew.cmu.edu">Email</a></li>
+      </ul>
     </div>
   </footer>
 

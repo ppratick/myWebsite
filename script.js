@@ -49,3 +49,56 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   items.forEach((item) => revealObserver.observe(item));
 }
+
+// Demo videos never autoplay. Each one plays only while its project card is hovered (or focused from the
+// keyboard), then pauses and rewinds. Without hover (touch screens) or with reduced motion, tap to play.
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const hoverPlay = canHover && !reducedMotion;
+document.documentElement.classList.add(hoverPlay ? 'demo-hover' : 'demo-tap');
+
+document.querySelectorAll('video.demo-video').forEach((video) => {
+  const card = video.closest('.app');
+  const stage = video.closest('.app-stage');
+  if (!card || !stage) return;
+
+  const hint = document.createElement('span');
+  hint.className = 'play-hint';
+  hint.setAttribute('aria-hidden', 'true');
+  hint.innerHTML = '<svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>' +
+    `<span>${hoverPlay ? 'Hover to play' : 'Tap to play'}</span>`;
+  stage.appendChild(hint);
+
+  const play = () => {
+    video.preload = 'auto';
+    video.play().then(() => card.classList.add('is-playing')).catch(() => {});
+  };
+  const stop = () => {
+    video.pause();
+    card.classList.remove('is-playing');
+    if (video.readyState > 0) video.currentTime = 0;
+  };
+
+  if (hoverPlay) {
+    card.addEventListener('mouseenter', play);
+    card.addEventListener('mouseleave', stop);
+  } else {
+    stage.setAttribute('role', 'button');
+    stage.setAttribute('aria-label', 'Play or pause the demo video');
+    stage.addEventListener('click', () => (video.paused ? play() : stop()));
+  }
+  // Keyboard users: tabbing to the card's link plays its demo.
+  card.addEventListener('focusin', play);
+  card.addEventListener('focusout', (event) => { if (!card.contains(event.relatedTarget)) stop(); });
+});
+
+// Warm up a demo shortly before its card scrolls into view so hover starts instantly.
+if ('IntersectionObserver' in window) {
+  const warm = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.preload = 'auto';
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '200px 0px' });
+  document.querySelectorAll('video.demo-video').forEach((video) => warm.observe(video));
+}
